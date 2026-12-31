@@ -1,0 +1,16 @@
+{
+  "name": "@caelaralabs/market-sim",
+  "version": "0.1.0",
+  "description": "Check launch claims against your own docs, stress-test the text on adversarial skeptics, and get a signed scorecard. CLI, MCP server and GitHub Action.",
+  "license": "MIT",
+  "author": "Caelara Labs LLC <ops@caelaralabs.com> (https://caelaralabs.com)",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "bin": { "market-sim": "bin/cli.mjs" },
+  "exports": { ".": "./src/index.mjs", "./*": "./src/*.mjs" },
+  "files": ["bin", "src", "examples", "action.yml"],
+  "scripts": { "test": "vitest run" },
+  "repository": { "type": "git", "url": "git+https://github.com/kingefman1-cmyk/caelara-market-sim.git" },
+  "keywords": ["mcp", "mcp-server", "simulation", "claims", "launch", "github-action", "thompson-sampling", "ed25519"],
+  "devDependencies": { "vitest": "^5.1.2" }
+}

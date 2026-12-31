@@ -1,0 +1,23 @@
+name: test
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest], node: [22, 24] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '${{ matrix.node }}' }
+      - run: npm ci
+      - run: npm test
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        uses: ./
+        with: { brief: examples/parcel/LAUNCH.md, docs: examples/parcel, fail-on-ungrounded: 'false' }
+      - name: The invented claims of the example are caught
+        run: test "$VERDICT" = blocked && test -s "$RESULTS/receipt.json"
+        env: { VERDICT: '${{ steps.check.outputs.verdict }}', RESULTS: '${{ steps.check.outputs.results }}' }

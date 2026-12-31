@@ -1,0 +1,21 @@
+name: Market Sim launch check
+description: Checks launch claims against your own docs, stress-tests the text on adversarial skeptics and posts a signed scorecard on the pull request.
+author: Caelara Labs
+branding: { icon: check-circle, color: gray-dark }
+inputs:
+  brief: { description: 'File to check. Default: LAUNCH.md, or else the pull request description.', default: '' }
+  docs: { description: Folder with the README and documentation to check against., default: '.' }
+  personas: { description: How many made-up people (10 to 500)., default: '50' }
+  rounds: { description: How many rounds (12 to 100)., default: '24' }
+  strict: { description: 'Also stop on statements the docs do not contain, not only on figures, promises and contradictions. Default: true for a file, false for a description.', default: '' }
+  fail-on-ungrounded: { description: Fail the check when a claim is not backed., default: 'true' }
+  comment: { description: Post the scorecard on the pull request., default: 'true' }
+  llm: { description: 'Let a language model play the people. Set MARKET_SIM_BASE_URL and MARKET_SIM_MODEL, or DEEPSEEK_API_KEY, in env. Default: rules, no model.', default: 'false' }
+  signing-key: { description: 'Ed25519 private key as a JWK, from a secret. Without it each run makes its own key.', default: '' }
+  github-token: { description: Token for the comment., default: '${{ github.token }}' }
+outputs:
+  verdict: { description: grounded or blocked }
+  lift: { description: Lift of the rewrite against the unchanged text, as a share }
+  receipt-hash: { description: SHA-256 of the signed receipt }
+  results: { description: 'Folder with receipt.json, result.json and scorecard.svg' }
+runs: { using: node24, main: src/github-action.mjs }
