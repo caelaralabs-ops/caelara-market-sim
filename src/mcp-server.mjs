@@ -41,7 +41,7 @@ export function makeTools({ root = process.cwd(), key = null } = {}) {
     },
   }
 }
-export const makeHandler = (opts) => createHandler({ name: 'market-sim', version: '0.1.0', instructions: 'Use audit_claims before publishing a text and simulate_launch to see which objections it leaves open.', tools: makeTools(opts) })
+export const makeHandler = (opts) => createHandler({ name: 'market-sim', version: '0.1.1', instructions: 'Use audit_claims before publishing a text and simulate_launch to see which objections it leaves open.', tools: makeTools(opts) })
 export async function serveStdio(handle = makeHandler(), { input = process.stdin, output = process.stdout } = {}) {
   for await (const line of createInterface({ input })) {
     if (!line.trim()) continue

@@ -1,0 +1,37 @@
+# A version tag builds the bundle, attaches it to a GitHub release and lists both servers in the MCP Registry.
+# The registry knows this repository by its Actions identity, so no secret is stored.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions: { contents: write, id-token: write }
+env:
+  PUBLISHER: v1.8.28
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci && npm test
+      - name: Build the bundle
+        run: |
+          test "v$(jq -r .version package.json)" = "$GITHUB_REF_NAME"
+          zip -qr caelara-market-sim.mcpb manifest.json package.json LICENSE README.md bin src examples
+          sha=$(sha256sum caelara-market-sim.mcpb | cut -d' ' -f1)
+          jq --arg s "$sha" '.packages[0].fileSha256 = $s' server.json > server.tmp && mv server.tmp server.json
+      - name: Attach it to the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" caelara-market-sim.mcpb --title "$GITHUB_REF_NAME" --notes "The MCP server as one bundle, for clients that install from the MCP Registry."
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: List in the MCP Registry
+        run: |
+          set -euo pipefail
+          f=mcp-publisher_linux_amd64.tar.gz; u="https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER"
+          curl -fsSLO "$u/$f"; curl -fsSLO "$u/$f.sigstore.json"
+          cosign verify-blob --bundle "$f.sigstore.json" --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$PUBLISHER" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$f"
+          tar xzf "$f" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
+          ./mcp-publisher publish registry/kineto-sdk.json

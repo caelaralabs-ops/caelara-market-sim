@@ -1,0 +1,58 @@
+{
+  "manifest_version": "0.3",
+  "name": "caelara-market-sim",
+  "display_name": "Market Sim",
+  "version": "0.1.1",
+  "description": "Check launch claims against your own docs and stress-test the text on adversarial skeptics.",
+  "author": {
+    "name": "Caelara Labs LLC",
+    "email": "ops@caelaralabs.com",
+    "url": "https://caelaralabs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/caelaralabs-ops/caelara-market-sim.git"
+  },
+  "homepage": "https://caelaralabs.com/sim/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/cli.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/cli.mjs",
+        "mcp"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_claims",
+      "description": "Check each claim of a text against documentation"
+    },
+    {
+      "name": "simulate_launch",
+      "description": "Stress-test a launch text on made-up people"
+    },
+    {
+      "name": "select_bandit_variant",
+      "description": "Choose which message variant to show next"
+    },
+    {
+      "name": "verify_receipt",
+      "description": "Check a signed receipt"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.13"
+    }
+  }
+}

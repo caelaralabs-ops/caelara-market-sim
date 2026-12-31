@@ -1,6 +1,6 @@
 {
   "name": "@caelaralabs/market-sim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check launch claims against your own docs, stress-test the text on adversarial skeptics, and get a signed scorecard. CLI, MCP server and GitHub Action.",
   "license": "MIT",
   "author": "Caelara Labs LLC <ops@caelaralabs.com> (https://caelaralabs.com)",

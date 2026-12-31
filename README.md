@@ -33,7 +33,7 @@ permissions: { contents: read, pull-requests: write }
 jobs:
   launch-check:
     runs-on: ubuntu-latest
-    steps: [{ uses: actions/checkout@v7 }, { uses: caelaralabs-ops/caelara-market-sim@v0.1.0 }]
+    steps: [{ uses: actions/checkout@v7 }, { uses: caelaralabs-ops/caelara-market-sim@v0.1.1 }]
 ```
 
 It checks `LAUNCH.md` if there is one, and the pull request description if not. The check fails when a claim is not backed by the README or the docs, and the scorecard is posted on the pull request. A description is free prose, so there only figures, absolute promises and contradictions stop it. All settings are in [action.yml](action.yml).
@@ -79,7 +79,7 @@ On a pull request from a fork GitHub gives no right to comment. The scorecard is
 | | |
 |---|---|
 | `MARKET_SIM_BASE_URL`, `MARKET_SIM_MODEL`, and `MARKET_SIM_API_KEY` if needed | Any OpenAI-compatible endpoint or gateway |
-| `DEEPSEEK_API_KEY`, or `OPENAI_API_KEY` with `MARKET_SIM_MODEL` | The hosted service |
+| `DEEPSEEK_API_KEY`, or `OPENAI_API_KEY` with `MARKET_SIM_MODEL`, or `HF_TOKEN` | The hosted service |
 | Ollama on port 11434, LM Studio on port 1234 | A model on your computer. Nothing leaves it |
 
 Keys are read from the environment, sent only to their own service, and never printed.

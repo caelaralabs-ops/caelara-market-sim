@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.caelaralabs-ops/caelara-market-sim",
+  "title": "Market Sim",
+  "description": "Check launch claims against your own docs and stress-test the text on adversarial skeptics.",
+  "version": "0.1.1",
+  "websiteUrl": "https://caelaralabs.com/sim/",
+  "repository": {
+    "url": "https://github.com/caelaralabs-ops/caelara-market-sim",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/caelaralabs-ops/caelara-market-sim/releases/download/v0.1.1/caelara-market-sim.mcpb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
