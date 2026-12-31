@@ -18,7 +18,7 @@ p{margin:8px 0;max-width:75ch}section{padding:36px 0;border-top:1px solid var(--
 .x{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--mute);font-size:14px;padding-bottom:8px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute)}td.n,th.n{text-align:right;white-space:nowrap}td b{color:var(--ink);font-weight:600}
 .chart{position:relative}.tip{position:absolute;top:0;pointer-events:none;background:#111827;border:1px solid var(--line2);border-radius:6px;padding:6px 9px;font-size:13px;line-height:1.4;color:var(--ink);white-space:nowrap;display:none}
 details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}code{font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--body)}.fine{font-size:14px;color:var(--mute)}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}header{padding-top:28px}th,td{padding-right:10px}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}header{padding-top:28px}th,td{padding-right:10px}.x td:not(.n){min-width:9ch}.x td.t{min-width:34ch}}
 </style></head><body>
 <header><div class="w"><div class="b">${xml(brand)}</div><h1>${xml(title)}</h1><p>${xml(lead)}</p></div></header><main>
 <section><div class="w"><h2>Replay</h2><p class="fine">One of the runs, person by person. Lines are who knows whom. Choose a person to read what they made of it.</p>
@@ -34,7 +34,8 @@ ${receipt ? `<section><div class="w"><h2>Receipt</h2><p>Signed with Ed25519. SHA
 let R=D[0],pos=[],marks=[],lines=[],pick=-1,timer=0
 const ACC=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(),pc=x=>(100*x).toFixed(1)+'%'
 function place(){const slim=innerWidth<=600,rx=slim?118:245,ry=slim?195:155;const keys=Object.keys(R.segments).filter(k=>k!=='all'),mid=keys.includes('red_team')&&keys.length>2?'red_team':null,out=keys.filter(k=>k!==mid),C={}
-out.forEach((k,i)=>{const a=-Math.PI/2+Math.PI/out.length*(out.length===4||out.length===2?1:0)+2*Math.PI*i/out.length;C[k]=[380+rx*Math.cos(a),262+ry*Math.sin(a)]});if(mid)C[mid]=[380,slim?222:255]
+out.forEach((k,i)=>{const a=-Math.PI/2+Math.PI/out.length*(out.length===4||out.length===2?1:0)+2*Math.PI*i/out.length;C[k]=[380+rx*Math.cos(a),262+ry*Math.sin(a)]});if(mid)C[mid]=[380,255]
+const high=k=>13.33*Math.sqrt(R.personas.filter(p=>p.segment===k).length);if(mid&&out.length===3){C[mid][1]=C[out[0]][1]+high(out[0])+36+high(mid);if(slim)for(const k of out.slice(1))C[k][1]=C[mid][1]+high(mid)+36+high(k)}
 const seen={};pos=R.personas.map(p=>{const i=seen[p.segment]=(seen[p.segment]??-1)+1,r=15.5*Math.sqrt(i+.5),a=i*2.39996;return[C[p.segment][0]+r*Math.cos(a),C[p.segment][1]+r*Math.sin(a)*.86]})
 const s=$('net');s.textContent='';lines=[];const g=el('g',{stroke:'#223044','stroke-width':.8},s);R.ties.forEach((t,i)=>t.forEach(j=>{if(j>i)lines.push([i,j,el('line',{x1:pos[i][0],y1:pos[i][1],x2:pos[j][0],y2:pos[j][1]},g)])}))
 marks=R.personas.map((p,i)=>{const m=el('g',{transform:'translate('+pos[i][0].toFixed(1)+' '+pos[i][1].toFixed(1)+')',style:'cursor:pointer'},s);el('circle',{r:9,fill:'transparent'},m);m.addEventListener('click',()=>{pick=i;who();draw()});return m})
