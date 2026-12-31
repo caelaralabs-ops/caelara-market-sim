@@ -8,6 +8,8 @@ It runs as a command, as an MCP server and as a GitHub Action. It has no depende
 
 ## Try it
 
+In the browser, with nothing to install: [caelaralabs.com/sim](https://caelaralabs.com/sim/). On your own computer:
+
 Needs Node 22.13 or later.
 
 ```sh
