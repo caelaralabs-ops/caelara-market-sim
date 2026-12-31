@@ -15,7 +15,7 @@ inputs:
   github-token: { description: Token for the comment., default: '${{ github.token }}' }
 outputs:
   verdict: { description: grounded or blocked }
-  lift: { description: Lift of the rewrite against the unchanged text, as a share }
+  lift: { description: 'Lift of the rewrite against the unchanged text, as a share' }
   receipt-hash: { description: SHA-256 of the signed receipt }
   results: { description: 'Folder with receipt.json, result.json and scorecard.svg' }
 runs: { using: node24, main: src/github-action.mjs }
