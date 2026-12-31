@@ -10,7 +10,7 @@
   "exports": { ".": "./src/index.mjs", "./*": "./src/*.mjs" },
   "files": ["bin", "src", "examples", "action.yml"],
   "scripts": { "test": "vitest run" },
-  "repository": { "type": "git", "url": "git+https://github.com/kingefman1-cmyk/caelara-market-sim.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/caelaralabs-ops/caelara-market-sim.git" },
   "keywords": ["mcp", "mcp-server", "simulation", "claims", "launch", "github-action", "thompson-sampling", "ed25519"],
   "devDependencies": { "vitest": "^5.1.2" }
 }
