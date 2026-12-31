@@ -21,7 +21,7 @@ const HELP = `market-sim: check launch claims against your docs and stress-test 
   market-sim keygen <file>       make a signing key, print the public part
   market-sim mcp                 start the MCP server on stdio        --http <port>
 
---llm lets a language model play the people: MARKET_SIM_BASE_URL, DEEPSEEK_API_KEY, OPENAI_API_KEY, HF_TOKEN, Ollama or LM Studio.
+--llm lets a language model play the people: MARKET_SIM_BASE_URL, OPENROUTER_API_KEY, DEEPSEEK_API_KEY, OPENAI_API_KEY, Ollama or LM Studio.
 MARKET_SIM_SIGNING_KEY: a key file made with keygen. Without it each run makes its own key.`
 const options = { docs: { type: 'string' }, out: { type: 'string' }, title: { type: 'string' }, personas: { type: 'string', default: '50' }, rounds: { type: 'string', default: '24' }, seed: { type: 'string', default: '1' }, llm: { type: 'boolean' }, check: { type: 'boolean' }, jwks: { type: 'string' }, http: { type: 'string' }, help: { type: 'boolean', short: 'h' } }
 const loadKey = async () => (process.env.MARKET_SIM_SIGNING_KEY ? JSON.parse(readFileSync(process.env.MARKET_SIM_SIGNING_KEY, 'utf8')) : null)

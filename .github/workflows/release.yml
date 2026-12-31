@@ -34,4 +34,6 @@ jobs:
           tar xzf "$f" mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish server.json
-          ./mcp-publisher publish registry/kineto-sdk.json
+          # The registry refuses a version it already has, so this entry goes out only with a new one.
+          v=$(jq -r .version registry/kineto-sdk.json); n=$(jq -r '.name | @uri' registry/kineto-sdk.json)
+          curl -fsS "https://registry.modelcontextprotocol.io/v0/servers/$n/versions/$v" -o /dev/null || ./mcp-publisher publish registry/kineto-sdk.json

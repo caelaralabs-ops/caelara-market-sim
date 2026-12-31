@@ -3,7 +3,7 @@
   "name": "io.github.caelaralabs-ops/caelara-market-sim",
   "title": "Market Sim",
   "description": "Check launch claims against your own docs and stress-test the text on adversarial skeptics.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://caelaralabs.com/sim/",
   "repository": {
     "url": "https://github.com/caelaralabs-ops/caelara-market-sim",
@@ -12,10 +12,26 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/caelaralabs-ops/caelara-market-sim/releases/download/v0.1.1/caelara-market-sim.mcpb",
+      "identifier": "https://github.com/caelaralabs-ops/caelara-market-sim/releases/download/v0.1.2/caelara-market-sim.mcpb",
       "transport": {
         "type": "stdio"
       }
+    },
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@caelaralabs/market-sim",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
     }
   ]
 }

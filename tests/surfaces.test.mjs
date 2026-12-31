@@ -44,13 +44,15 @@ describe('model router', () => {
   const none = async () => { throw new Error('off') }
   it('finds nothing without a key or a local model, and never shows a key', async () => { expect(await detect({}, none)).toBeNull(); const r = await detect({ DEEPSEEK_API_KEY: 'k-secret' }, none); expect(JSON.stringify(show(r))).not.toContain('k-secret') })
   it('uses your own endpoint first and sends the key only there', async () => { const r = await detect({ MARKET_SIM_BASE_URL: 'https://gw.example/v1/', MARKET_SIM_API_KEY: 'k', MARKET_SIM_MODEL: 'm', DEEPSEEK_API_KEY: 'z' }, none); let seen; expect(await ask(r, { prompt: 'p', schema: {} }, async (u, o) => { seen = [u, o.headers.authorization]; return Response.json({ choices: [{ message: { content: '{"a":1}' } }] }) })).toEqual({ a: 1 }); expect(seen).toEqual(['https://gw.example/v1/chat/completions', 'Bearer k']) })
-  it('uses the Hugging Face router with HF_TOKEN: no hidden thinking, and the served model when the default is not served', async () => {
-    const r = await detect({ HF_TOKEN: 'hf-secret' }, none), seen = []
-    expect(r).toMatchObject({ name: 'huggingface', base: 'https://router.huggingface.co/v1', fast: 'Qwen/Qwen3.8-Flash-Next' })
-    const served = (ok) => async (u, o) => { const b = JSON.parse(o.body); seen.push([b.model, b.chat_template_kwargs]); return ok.includes(b.model) ? Response.json({ choices: [{ message: { content: '{"a":1}' } }] }) : new Response('{}', { status: 400 }) }
-    expect(await ask(r, { prompt: 'p', schema: {} }, served(['Qwen/Qwen3.8-27B']))).toEqual({ a: 1 })
-    expect(seen).toEqual([['Qwen/Qwen3.8-Flash-Next', { enable_thinking: false }], ['Qwen/Qwen3.8-27B', { enable_thinking: false }]])
-    await expect(ask(r, { prompt: 'p', schema: {} }, served([]))).rejects.toThrow('huggingface')
+  it('uses free models at OpenRouter before paid keys, and the second when the first is gone or busy', async () => {
+    const r = await detect({ OPENROUTER_API_KEY: 'or-secret', DEEPSEEK_API_KEY: 'z' }, none); let seen = []
+    expect(r).toMatchObject({ name: 'openrouter', base: 'https://openrouter.ai/api/v1', fast: 'google/gemma-4-31b-it:free', judge: 'google/gemma-4-31b-it:free' })
+    const first = (status) => async (u, o) => { const b = JSON.parse(o.body); seen.push([u, b.model, o.headers.authorization]); return b.model === 'openrouter/free' && status !== 500 ? Response.json({ choices: [{ message: { content: '{"a":1}' } }] }) : new Response('{}', { status }) }
+    for (const status of [404, 429]) { seen = []; expect(await ask(r, { prompt: 'p', schema: {} }, first(status))).toEqual({ a: 1 }); expect(seen.map((x) => x[1])).toEqual(['google/gemma-4-31b-it:free', 'openrouter/free']) }
+    expect(seen[0]).toEqual(['https://openrouter.ai/api/v1/chat/completions', 'google/gemma-4-31b-it:free', 'Bearer or-secret'])
+    await expect(ask(r, { prompt: 'p', schema: {} }, first(500))).rejects.toThrow('openrouter')
+    expect(await detect({ OPENROUTER_API_KEY: 'k', MARKET_SIM_MODEL: 'own/model' }, none)).toMatchObject({ fast: 'own/model', judge: 'own/model' })
+    expect(await detect({ HF_TOKEN: 'k' }, none)).toBeNull()
   })
   it('prefers a local model over nothing', async () => expect(await detect({}, async (u) => Response.json(u.includes('11434') ? { models: [{ name: 'small', size: 1 }, { name: 'big', size: 9 }] } : {}))).toMatchObject({ name: 'ollama', fast: 'small', judge: 'big' }))
 })

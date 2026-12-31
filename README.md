@@ -13,7 +13,7 @@ In the browser, with nothing to install: [caelaralabs.com/sim](https://caelarala
 Needs Node 22.13 or later.
 
 ```sh
-npx github:caelaralabs-ops/caelara-market-sim demo
+npx @caelaralabs/market-sim demo
 ```
 
 This runs the example in `examples/parcel`: a made-up product with an honest README and a launch text that is not. Open `market-sim-report/report.html` afterwards.
@@ -21,8 +21,8 @@ This runs the example in `examples/parcel`: a made-up product with an honest REA
 With your own text, inside your repository:
 
 ```sh
-npx github:caelaralabs-ops/caelara-market-sim run LAUNCH.md
-npx github:caelaralabs-ops/caelara-market-sim audit LAUNCH.md   # only check the claims, exit code 1 if one is not backed
+npx @caelaralabs/market-sim run LAUNCH.md
+npx @caelaralabs/market-sim audit LAUNCH.md   # only check the claims, exit code 1 if one is not backed
 ```
 
 ## GitHub Action
@@ -33,7 +33,7 @@ permissions: { contents: read, pull-requests: write }
 jobs:
   launch-check:
     runs-on: ubuntu-latest
-    steps: [{ uses: actions/checkout@v7 }, { uses: caelaralabs-ops/caelara-market-sim@v0.1.1 }]
+    steps: [{ uses: actions/checkout@v7 }, { uses: caelaralabs-ops/caelara-market-sim@v0.1.2 }]
 ```
 
 It checks `LAUNCH.md` if there is one, and the pull request description if not. The check fails when a claim is not backed by the README or the docs, and the scorecard is posted on the pull request. A description is free prose, so there only figures, absolute promises and contradictions stop it. All settings are in [action.yml](action.yml).
@@ -43,7 +43,7 @@ On a pull request from a fork GitHub gives no right to comment. The scorecard is
 ## MCP server
 
 ```json
-{ "mcpServers": { "market-sim": { "command": "npx", "args": ["-y", "github:caelaralabs-ops/caelara-market-sim", "mcp"] } } }
+{ "mcpServers": { "market-sim": { "command": "npx", "args": ["-y", "@caelaralabs/market-sim", "mcp"] } } }
 ```
 
 | Tool | What it does |
@@ -79,7 +79,8 @@ On a pull request from a fork GitHub gives no right to comment. The scorecard is
 | | |
 |---|---|
 | `MARKET_SIM_BASE_URL`, `MARKET_SIM_MODEL`, and `MARKET_SIM_API_KEY` if needed | Any OpenAI-compatible endpoint or gateway |
-| `DEEPSEEK_API_KEY`, or `OPENAI_API_KEY` with `MARKET_SIM_MODEL`, or `HF_TOKEN` | The hosted service |
+| `OPENROUTER_API_KEY` | Free models at OpenRouter. Their providers may keep what you send |
+| `DEEPSEEK_API_KEY`, or `OPENAI_API_KEY` with `MARKET_SIM_MODEL` | The hosted service |
 | Ollama on port 11434, LM Studio on port 1234 | A model on your computer. Nothing leaves it |
 
 Keys are read from the environment, sent only to their own service, and never printed.
@@ -89,7 +90,7 @@ Keys are read from the environment, sent only to their own service, and never pr
 A receipt is a compact JWS signed with Ed25519, so any JOSE library can check it. It holds hashes of the text, the docs and the result, and the scores, but not the text. The format and the key fields are the ones the public [Open Edge Network](https://edge.caelaralabs.com) verifier checks.
 
 ```sh
-npm install -g github:caelaralabs-ops/caelara-market-sim
+npm install -g @caelaralabs/market-sim
 market-sim keygen signing.key.json                      # keep this file secret, publish the key set it prints
 MARKET_SIM_SIGNING_KEY=signing.key.json market-sim run LAUNCH.md
 market-sim verify market-sim-report/receipt.json --jwks https://example.com/jwks.json
@@ -100,7 +101,7 @@ Without a key of your own, each run makes one. Such a receipt shows that the fil
 ## Use it from code
 
 ```sh
-npm install github:caelaralabs-ops/caelara-market-sim
+npm install @caelaralabs/market-sim
 ```
 
 ```js

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "caelara-market-sim",
   "display_name": "Market Sim",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Check launch claims against your own docs and stress-test the text on adversarial skeptics.",
   "author": {
     "name": "Caelara Labs LLC",
