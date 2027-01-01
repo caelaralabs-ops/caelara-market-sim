@@ -33,7 +33,7 @@ permissions: { contents: read, pull-requests: write }
 jobs:
   launch-check:
     runs-on: ubuntu-latest
-    steps: [{ uses: actions/checkout@v7 }, { uses: caelaralabs-ops/caelara-market-sim@v0.1.2 }]
+    steps: [{ uses: actions/checkout@v7 }, { uses: caelaralabs-ops/caelara-market-sim@v0.1.3 }]
 ```
 
 It checks `LAUNCH.md` if there is one, and the pull request description if not. The check fails when a claim is not backed by the README or the docs, and the scorecard is posted on the pull request. A description is free prose, so there only figures, absolute promises and contradictions stop it. All settings are in [action.yml](action.yml).
